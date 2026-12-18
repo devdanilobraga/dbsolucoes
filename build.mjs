@@ -2,6 +2,8 @@ import {mkdirSync,cpSync,writeFileSync} from 'node:fs'
 import {compile} from 'sass'
 import {services,projects} from './content.mjs'
 import {art} from './art.mjs'
+import {clientCase} from './case.mjs'
+import {filters} from './filters.mjs'
 mkdirSync('dist',{recursive:true})
 cpSync('assets','dist/assets',{recursive:true})
 const write=(name,s)=>writeFileSync('dist/'+name,s)
@@ -36,8 +38,12 @@ section('Portfólio','Projetos em destaque',cards(3)+'<a class="outline" href="/
 section('Diferenciais','Contato direto com quem desenvolve','<p>Você discute prioridades com o desenvolvedor, acompanha versões funcionais e aprova cada etapa. Escolhemos as tecnologias de acordo com as integrações, os dispositivos e a manutenção do projeto.</p><h3>React &nbsp; / &nbsp; Node.js &nbsp; / &nbsp; PostgreSQL &nbsp; / &nbsp; Godot</h3>')+process+founder+
 section('FAQ','Perguntas frequentes',[['Quanto custa um projeto?','A proposta considera telas, integrações e prazo. Você pode começar sem informar o investimento.'],['Posso melhorar um sistema que já existe?','Sim. Primeiro avaliamos a estrutura atual e os pontos de atrito para definir o que vale preservar.'],['Atendem fora do Rio de Janeiro?','Sim. Fazemos reuniões, validações e entregas remotas em todo o Brasil.']].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join(''))+end)
 for(const [id,n,d,ex,diff] of services)page(id,n,d,intro('Soluções',n,d,cta)+section('Na prática','Exemplo de aplicação',`<p>${ex}</p><h3>Como trabalhamos</h3><p>${diff}</p><a href="/portfolio">Explorar projetos →</a>`)+end)
-page('portfolio','Portfólio','Conheça sistemas, aplicativos e jogos desenvolvidos pela DB Soluções.',intro('Portfólio','Projetos selecionados','Explore as interfaces, funcionalidades e tecnologias de cada solução.')+cards()+end,'CollectionPage')
-for(const p of projects)page('projeto-'+p[0],p[1],p[3]+' '+p[4],intro(p[2],p[1],p[3])+visual(p)+section('Funcionalidades',p[5],`<p>${p[4]}</p><a href="/portfolio">← Todos os projetos</a>`)+end,'WebPage',p[6]?'social':p[0])
+page('portfolio','Portfólio','Conheça sites comerciais, sistemas, aplicativos e jogos desenvolvidos pela DB Soluções.',intro('Portfólio','Projetos selecionados','Explore as interfaces, funcionalidades e tecnologias de cada solução.')+filters+cards()+end,'CollectionPage')
+for(const p of projects){
+ const body=p[0]==='julia'?clientCase(intro,section,end):
+   intro(p[2],p[1],p[3])+visual(p)+section('Funcionalidades',p[5],`<p>${p[4]}</p><a href="/portfolio">← Todos os projetos</a>`)+end
+ page('projeto-'+p[0],p[1],p[3]+' '+p[4],body,'WebPage',p[6]?'social':p[0])
+}
 page('sobre','Sobre a DB Soluções','Conheça Danilo Braga e a forma de trabalho da DB Soluções.',intro('Sobre','Tecnologia feita perto da operação','Criamos software no Rio de Janeiro para empresas de todo o Brasil. Começamos entendendo onde a equipe perde tempo, repete trabalho ou precisa de informações melhores.')+founder+process+end,'AboutPage')
 page('contato','Contato','Converse com a DB Soluções sobre seu projeto.',intro('Contato','Fale com a DB Soluções','Para tirar dúvidas, converse diretamente pelo WhatsApp. Para receber uma proposta, organize suas prioridades no orçamento guiado.',contact)+end,'ContactPage')
 page('privacidade','Política de privacidade','Como tratamos dados de navegação e pedidos de orçamento.',intro('DB Soluções','Política de privacidade','O formulário prepara a mensagem no navegador. Ao abrir o WhatsApp, o texto segue para esse serviço e fica sujeito às suas políticas. Usamos as mensagens recebidas para responder e preparar propostas. Evite dados sensíveis.','<p>A hospedagem pode registrar dados técnicos como IP para operar o site. A medição opcional de páginas e cliques depende da sua autorização no rodapé. Guardamos a escolha neste navegador. Para consultar, corrigir ou solicitar a exclusão dos seus dados, fale conosco.</p>'+contact))

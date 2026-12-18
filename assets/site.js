@@ -1,4 +1,18 @@
 const menu=document.querySelector('#menu')
+const filters=document.querySelector('.filters')
+if(filters){
+ const projects=[...document.querySelectorAll('.project')]
+ const buttons=[...filters.querySelectorAll('button')]
+ filters.hidden=false
+ function applyFilter(button){
+   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)))
+   const ids=button.dataset.ids.split(' ')
+   projects.forEach(a=>a.hidden=!!button.dataset.ids&&!ids.includes(a.pathname.slice('/projeto-'.length)))
+   document.querySelector('#results').textContent=projects.filter(a=>!a.hidden).length+' projetos'
+ }
+ buttons.forEach(b=>b.onclick=()=>applyFilter(b))
+ applyFilter(buttons[0])
+}
 function toggle(open){
  document.querySelector('nav').classList.toggle('open',open)
  menu.setAttribute('aria-expanded',String(open))

@@ -1,6 +1,18 @@
 @font-face{font-family:Manrope;src:url('/assets/font.woff2');font-weight:200 800;font-display:swap}
 $line:#20334d;
 $blue:#69caff;
+.filters:not([hidden]){display:flex;flex-wrap:wrap;gap:10px;
+ button{font-size:14px;padding:10px 16px}
+ [aria-pressed=true]{background:#004e92;color:white;border-color:$blue}
+}
+#results,.caption{font-size:14px;margin:18px 0}
+.showcase{display:grid;grid-template-columns:3.3fr 1fr;gap:3%;align-items:center;
+ img{border:1px solid $line;box-shadow:0 20px 40px #0004}
+ a{cursor:zoom-in}
+ @media(max-width:640px){grid-template-columns:1fr;gap:24px;
+  a:last-child{width:72%;margin:auto}
+ }
+}
 *{box-sizing:border-box}
 html{color-scheme:dark;scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(ellipse 65% 780px at 78% 290px,#062755,transparent 72%),#040b16;color:#f5f9ff;font:500 16px/1.6 Manrope,Arial,sans-serif}
