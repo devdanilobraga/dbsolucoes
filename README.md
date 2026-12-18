@@ -1,0 +1,18 @@
+# DB Soluções
+
+Use Node 24, npm ci e npm run build. A Vercel deve publicar somente dist com cleanUrls. O index.html da raiz é legado e contém trabalho local independente. Não use a raiz como pasta pública.
+
+- content.mjs concentra projetos e serviços. A última coluna opcional de projeto define as três linhas da simulação.
+- build.mjs gera documentos, sitemap e robots. art.mjs desenha o símbolo da capa em SVG. style.scss e assets/site.js controlam apresentação, orçamento e consentimento.
+- As imagens de jogos vêm dos projetos locais. O catálogo foi recortado para excluir a conversa lateral. A fonte Manrope tem licença em assets/OFL.txt.
+- Políticas e opções de investimento são textos para revisão antes da publicação.
+
+## Medição opcional
+
+Não há tags externas instaladas. A preferência metrics é local a cada domínio. O padrão é sem medição. O rodapé altera a permissão. A fila dataLayer recebe event e page após opt-in. Eventos disponíveis incluem service_click, project_view, cross_site, quote_start, quote_request, whatsapp_click e generate_lead. O último sinaliza tentativa de contato via formulário. Não há confirmação do envio pelo WhatsApp.
+
+Para ativação futura carregue o contêiner GTM somente após consentimento. Mapeie os eventos personalizados no GA4. Se usar Ads, importe apenas uma conversão de orçamento, sem contar os demais cliques novamente. Configure revogação e consentimento publicitário específico antes de ativar marketing. Nunca envie texto, orçamento, parâmetros do WhatsApp ou URLs completas de saída às tags.
+
+## Revisão
+
+Crie um preview da branch antes de aprovar a produção. Teste acesso direto às rotas, incluindo /orcamento e /projeto-royal, e a resposta 404 para uma rota inexistente. Os links entre domínios apontam para os endereços finais.
