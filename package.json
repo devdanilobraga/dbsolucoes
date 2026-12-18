@@ -1,0 +1,9 @@
+{
+  "devDependencies": {
+    "sass": "^2.1.0"
+  },
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "name": "dbsolucoes"
+}
