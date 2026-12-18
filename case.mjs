@@ -1,6 +1,6 @@
 export function clientCase(intro,section,end){
  const site='https://www.amarracoesdoamor.com.br/'
- return intro('Site comercial · Centro Espírita da Mãe Júlia','Amarrações do Amor','Uma experiência que orienta o visitante desde a escolha do atendimento até a primeira conversa pelo WhatsApp.',`<a class="btn" href="${site}" target="_blank" rel="noopener">Visitar site oficial ↗</a>`)+
+ return intro('Site publicado · Centro Espírita da Mãe Júlia','Amarrações do Amor','Uma experiência que orienta o visitante desde a escolha do atendimento até a primeira conversa pelo WhatsApp.',`<a class="btn" href="${site}" target="_blank" rel="noopener">Visitar site oficial ↗</a>`)+
  `<div class="showcase">
  <a href="/assets/julia.webp"><img src="/assets/julia.webp" width="1440" height="920" alt="Ampliar captura da página inicial em desktop"></a>
  <a href="/assets/julia-mobile.webp"><img src="/assets/julia-mobile.webp" width="390" height="844" alt="Ampliar captura da navegação no celular"></a>
