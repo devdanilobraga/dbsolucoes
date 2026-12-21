@@ -252,6 +252,36 @@ page(
 <fieldset hidden disabled><legend>3 de 3 · Confira a mensagem</legend><pre></pre><p>Ao continuar, você compartilha este texto com o WhatsApp. Confirme o envio no aplicativo.</p><button type="button">Voltar</button> ${contact}</fieldset></form>`,
   ),
 );
+// Keep client pages outside page() and its public sitemap.
+import { build } from "esbuild";
+import { clients } from "./manuals/clients.mjs";
+mkdirSync("dist/manuais-ads", { recursive: true });
+await build({
+  entryPoints: ["manuals/app.jsx"],
+  bundle: true,
+  minify: true,
+  outfile: "dist/manual.js",
+});
+write("manual.css", compile("manuals/style.scss", { style: "compressed" }).css);
+for (const [slug, client] of [["", null], ...Object.entries(clients)]) {
+  if (client)
+    for (const [items, count, max] of [
+      [client.titles, 15, 30],
+      [client.descriptions, 4, 90],
+    ]) {
+      if (
+        items.length !== count ||
+        items.some((t) => !t.trim() || [...t].length > max)
+      )
+        throw Error("Revise os anúncios de " + slug);
+    }
+  const path = "manuais-ads" + (slug ? "/" + slug : "");
+  if (!client) urls.push(base + "/" + path);
+  write(
+    path + ".html",
+    `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${client ? '<meta name="robots" content="noindex">' : ""}<title>${client?.name || "Central de manuais"} · Google Ads | DB Soluções</title><link rel="stylesheet" href="/manual.css"><body><div id="root"></div><script type="application/json" id="config">${JSON.stringify({ slug, client, wa, links: client ? null : Object.entries(clients).map(([id, c]) => [id, c.name]) }).replaceAll("<", "\\u003c")}</script><script src="/manual.js"></script></body></html>`,
+  );
+}
 write(
   "sitemap.xml",
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((url) => `<url><loc>${url}</loc></url>`).join("")}</urlset>`,

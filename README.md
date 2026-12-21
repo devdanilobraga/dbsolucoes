@@ -16,3 +16,7 @@ Para ativação futura carregue o contêiner GTM somente após consentimento. Ma
 ## Revisão
 
 Crie um preview da branch antes de aprovar a produção. Teste acesso direto às rotas, incluindo /orcamento e /projeto-royal, e a resposta 404 para uma rota inexistente. Os links entre domínios apontam para os endereços finais.
+
+## Manuais do Google Ads
+
+Para incluir outro guia com as mesmas etapas, adicione uma entrada em `manuals/clients.mjs` com o identificador da rota, textos e cores. O build valida os 15 títulos e as quatro descrições, gera as páginas com noindex e inclui apenas a central no sitemap. Os guias são acessíveis pela central pública. Não inclua credenciais nem dados privados. O progresso é local por navegador e por identificador.
